@@ -1,0 +1,242 @@
+{
+  "version": 2,
+  "case_id": "（2023）川0107民初15248号关联公开材料",
+  "top_k": 5,
+  "min_iou": 0.5,
+  "coordinates": "原图像素，左上角原点，[left, top, right, bottom]，边界为人工框的近似范围",
+  "inputs": {
+    "source/武侯法院案件说明.jpg": "ddf4736741da492167377e198b97801c455d1663ed7bf5d8200acf3fa2f22971",
+    "source/关联刑案起诉书末段.png": "9c984c15334efb974ab4880d55bc7866639db92e1684e584853ef44846e48317",
+    "source/武侯法院案件说明-分页.pdf": "3bad3e9b88f6c4e4e920fccabd7bba46116dc64273235a6ceae4bc6a7eec1449",
+    "evidence/E01-家庭暴力告诫书.jpg": "8d0d83a788cde1a6696e240b9d137066c409ebc6bb7fdf1a803c106cd36ea9fe",
+    "evidence/E02-出院病情证明书节选.jpg": "3dab2ea43fc485524e68c51cd3f86370d56e7fe91d3c110a44dc96252e8897e2",
+    "evidence/E03-伤残鉴定意见书节选.jpg": "9f417628b62d0dbef475f913981f8445d683fc3cbe52843d57dab3792cb024d6"
+  },
+  "documents": {
+    "court": "source/武侯法院案件说明-分页.pdf",
+    "indictment": "source/关联刑案起诉书末段.png",
+    "long_image": "source/武侯法院案件说明.jpg"
+  },
+  "targets": {
+    "level": {
+      "file": "E03-伤残鉴定意见书节选.jpg",
+      "page": 1,
+      "size": [
+        720,
+        720
+      ],
+      "box": [
+        220,
+        97,
+        460,
+        115
+      ],
+      "identity": [
+        "致残程度",
+        "七级"
+      ],
+      "ocr": [
+        "七级、十级、十级"
+      ]
+    },
+    "incident": {
+      "file": "E01-家庭暴力告诫书.jpg",
+      "page": 1,
+      "size": [
+        720,
+        1584
+      ],
+      "box": [
+        78,
+        708,
+        636,
+        818
+      ],
+      "identity": [
+        "家庭纠纷动手",
+        "派出所民警调解"
+      ],
+      "ocr": [
+        "发生家庭纠纷动手",
+        "派出所民警调解"
+      ]
+    },
+    "warning": {
+      "file": "E01-家庭暴力告诫书.jpg",
+      "page": 1,
+      "size": [
+        720,
+        1584
+      ],
+      "box": [
+        74,
+        808,
+        629,
+        885
+      ],
+      "identity": [
+        "严禁对",
+        "再次实施家庭暴力"
+      ],
+      "ocr": [
+        "应当立即纠正不法侵害行为",
+        "再次实施家庭暴力"
+      ]
+    },
+    "diagnosis": {
+      "file": "E02-出院病情证明书节选.jpg",
+      "page": 1,
+      "size": [
+        635,
+        327
+      ],
+      "box": [
+        54,
+        220,
+        613,
+        318
+      ],
+      "identity": [
+        "出院诊断",
+        "左肾挫伤"
+      ],
+      "ocr": [
+        "左肝广泛挫裂伤",
+        "十二指肠挫伤伴破裂",
+        "左肾挫伤"
+      ]
+    }
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "title": "最高七级伤残",
+      "document": "court",
+      "reviewed_sentence_number": 8,
+      "page": 1,
+      "locator": "残疾程度最高达到",
+      "query_ocr": [
+        "残疾程度最高达到七级"
+      ],
+      "evidence": "level",
+      "kind": "support",
+      "supports": "公开鉴定照片记载的最高伤残等级为七级。",
+      "limits": "无法确认与法院说明所述补充鉴定系同一份，也不证明法律评价。",
+      "baseline": [
+        "ocr",
+        "single",
+        "with_neighbors",
+        "highlight_single",
+        "highlight_with_neighbors"
+      ]
+    },
+    {
+      "id": "C02",
+      "title": "2022 年 1 月家庭纠纷",
+      "document": "court",
+      "reviewed_sentence_number": 29,
+      "page": 3,
+      "locator": "因家庭琐事发生争执",
+      "query_ocr": [
+        "2022年1月",
+        "头面部软组织擦挫伤"
+      ],
+      "evidence": "incident",
+      "kind": "support",
+      "supports": "告诫书事实段记载发生家庭纠纷动手并经派出所民警调解。",
+      "limits": "不支持法院说明中的怀孕情况、具体伤情或全部经过。",
+      "baseline": [
+        "single",
+        "with_neighbors",
+        "highlight_single",
+        "highlight_with_neighbors"
+      ]
+    },
+    {
+      "id": "C03",
+      "title": "警方出具家庭暴力告诫书",
+      "document": "court",
+      "reviewed_sentence_number": 37,
+      "page": 4,
+      "locator": "公安机关出具",
+      "query_ocr": [
+        "家庭暴力告诫书",
+        "书面保证"
+      ],
+      "evidence": "warning",
+      "kind": "support",
+      "supports": "告诫书原件及告诫段可支持警方向当事人发出禁止再次施暴的告诫。",
+      "limits": "不证明此后再犯、另行书面保证或犯罪构成。",
+      "baseline": [
+        "ocr",
+        "single",
+        "with_neighbors",
+        "highlight_single",
+        "highlight_with_neighbors"
+      ]
+    },
+    {
+      "id": "C04",
+      "title": "酒店事件所涉伤情",
+      "document": "court",
+      "reviewed_sentence_number": 35,
+      "page": 3,
+      "locator": "2023年4月25日凌晨",
+      "query_ocr": [
+        "2023年4月25日凌晨",
+        "酒店房间",
+        "胸腹部",
+        "多处损伤"
+      ],
+      "evidence": "diagnosis",
+      "kind": "support",
+      "supports": "出院诊断可支持腹胸等处的损伤记录。",
+      "limits": "不证明时间、地点、施害人、经过或归责。",
+      "baseline": []
+    },
+    {
+      "id": "C05",
+      "title": "胸腹受伤与故意伤害评价",
+      "document": "court",
+      "reviewed_sentence_number": 40,
+      "page": 4,
+      "locator": "损害其身体健康",
+      "query_ocr": [
+        "胸腹部",
+        "立即造成谢某梅重伤",
+        "故意伤害罪"
+      ],
+      "evidence": "diagnosis",
+      "kind": "support",
+      "supports": "出院诊断可支持伤情记录。",
+      "limits": "诊断本身不证明刑法伤情等级、故意、实施方式或法律评价。",
+      "baseline": [
+        "with_neighbors",
+        "highlight_with_neighbors"
+      ]
+    },
+    {
+      "id": "C06",
+      "title": "起诉书指控",
+      "document": "indictment",
+      "reviewed_sentence_number": 1,
+      "page": 1,
+      "locator": "追究其刑事责任",
+      "query_ocr": [
+        "故意伤害罪",
+        "虐待罪",
+        "追究其刑事责任"
+      ],
+      "evidence": "warning",
+      "kind": "context_only",
+      "supports": "告诫书只能提供关联背景，本条没有标注为支持指控的证据。",
+      "limits": "不能从已收录材料推出定罪、完整指控事实或法律评价。",
+      "baseline": [
+        "ocr",
+        "context_highlight_single",
+        "context_highlight_with_neighbors",
+        "pending_review"
+      ]
+    }
+  ]
+}

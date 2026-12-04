@@ -2643,7 +2643,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "docling", extras = ["rapidocr"], specifier = ">=2.156,<3" },
+    { name = "docling", extras = ["rapidocr"], specifier = "==2.156.0" },
     { name = "numpy", specifier = ">=1.26,<3" },
     { name = "python-docx", specifier = ">=1.2,<2" },
     { name = "torch", marker = "sys_platform != 'linux'", specifier = ">=2.6,<3" },

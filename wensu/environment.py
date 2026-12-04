@@ -8,7 +8,8 @@ from importlib.metadata import version
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from .cli import Encoder, read_passages
+from .documents.parser import read_passages
+from .evidence.embedding import Encoder
 
 
 def check_environment(local_model: Path | None) -> None:
