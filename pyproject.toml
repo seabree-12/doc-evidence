@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wensu"
+version = "0.1.0"
+description = "Local document evidence retrieval"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "docling[rapidocr]>=2.156,<3",
+    "numpy>=1.26,<3",
+    "python-docx>=1.2,<2",
+    "torch>=2.6,<3",
+    "torchvision>=0.21,<1",
+    "transformers>=4.51,<5",
+]
+
+[project.scripts]
+wensu = "wensu.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.uv]
+environments = [
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu", marker = "sys_platform == 'linux'" }
+torchvision = { index = "pytorch-cpu", marker = "sys_platform == 'linux'" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

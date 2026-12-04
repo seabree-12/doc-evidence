@@ -2,23 +2,30 @@
 
 文溯用 Docling 解析材料和待核查文书，在本机 CPU 上用中文向量检索候选证据。SQLite 存储材料片段、向量和来源位置。
 
-## 安装与运行
+## 本地环境校验
 
-以下命令适用于源码发布后。需要 Python 3.10 或更新版本。
+安装 [uv](https://docs.astral.sh/uv/getting-started/installation/) 后，在仓库根目录运行：
 
 ```sh
-python -m venv .venv
-source .venv/bin/activate
-python -m pip install -e .
-mkdir -p data results
+uv sync --locked
+uv run --locked wensu check
+```
 
-wensu --db data/evidence.sqlite ingest materials/合同.docx materials/签收单.pdf materials/回单.png
-wensu --db data/evidence.sqlite search data/情况说明.docx --top-k 5 > results/evidence.jsonl
+项目默认使用 Python 3.12，锁文件面向 Apple Silicon macOS 和 x86_64 Linux。Linux 使用 CPU 版 PyTorch。环境检查会用临时 DOCX 验证 Docling 解析、SQLite 读写和 CPU 上的 PyTorch 与 NumPy 运算。`uv sync` 需要可访问软件包源，安装好依赖后，基础检查无需下载模型。要额外检查本地向量模型，使用：
+
+```sh
+uv run --locked wensu check --local-model /path/to/bge-small-zh-v1.5
+```
+
+## 导入与查询
+
+```sh
+mkdir -p data results
+uv run --locked wensu --db data/evidence.sqlite ingest materials/合同.docx materials/签收单.pdf materials/回单.png
+uv run --locked wensu --db data/evidence.sqlite search data/情况说明.docx --top-k 5 > results/evidence.jsonl
 ```
 
 PDF 默认开启中文 OCR，扫描 PDF 可以通过全局参数 `--full-page-ocr` 强制整页 OCR。图片始终启用整页 OCR。旧版 `.doc` 请先转换成 DOCX 或 PDF。相同绝对路径的材料再次成功入库时会替换旧片段。
-
-Linux 云环境如果已安装 uv，可用 `uv pip install --torch-backend cpu -e .` 安装 CPU 版 PyTorch。
 
 首次运行可能需要下载向量模型、Docling 模型和 RapidOCR 权重。离线运行前，请在联网机器上用目标格式完成一次入库和查询，准备同一套模型缓存。向量模型可用 `--model` 指定本地目录，Docling 模型可用 `--artifacts` 指定目录。使用相同的 `--model` 值入库和查询。
 

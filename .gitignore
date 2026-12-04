@@ -1,0 +1,12 @@
+.venv/
+.venv-cache/
+__pycache__/
+*.egg-info/
+build/
+dist/
+*.sqlite*
+*.db*
+/models/
+/materials/
+/results/
+/data/
